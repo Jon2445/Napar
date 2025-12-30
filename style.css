@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+:root {
+  --tile: 70px;
+  --tile-h: 90px;
+  --corner: 140px;
+  --band: 18px;
+  --border: 2px;
+}
+
+.board {
+  position: relative;
+  width: calc(var(--corner) * 2 + var(--tile) * 9);
+  height: calc(var(--corner) * 2 + var(--tile-h) * 9);
+  background: #f9f6ef;
+  border: var(--border) solid #111;
+}
+
+/* --- FILAS --- */
+.row {
+  position: absolute;
+  display: flex;
+}
+
+.row.top {
+  top: 0;
+  left: var(--corner);
+}
+
+.row.bottom {
+  bottom: 0;
+  right: var(--corner);
+  flex-direction: row-reverse;
+}
+
+/* --- COLUMNAS --- */
+.col {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+.col.left {
+  left: 0;
+  bottom: var(--corner);
+}
+
+.col.right {
+  right: 0;
+  top: var(--corner);
+}
+
+/* --- CASILLAS --- */
+.tile {
+  width: var(--tile);
+  height: var(--tile-h);
+  background: #f9f6ef;
+  border: var(--border) solid #111;
+  display: flex;
+  flex-direction: column;
+}
+
+.tile::after {
+  content: "";
+  flex: 1;
+}
+
+/* --- FRANJA COLOR (ABAJO) --- */
+.tile.brown::before,
+.tile.lightblue::before,
+.tile.pink::before,
+.tile.orange::before,
+.tile.red::before,
+.tile.yellow::before,
+.tile.green::before,
+.tile.blue::before {
+  content: "";
+  height: var(--band);
+  width: 100%;
+}
+
+/* COLORES */
+.brown::before { background: #8b5a2b; }
+.lightblue::before { background: #9fd3e6; }
+.pink::before { background: #e6a0c4; }
+.orange::before { background: #f4a261; }
+.red::before { background: #d62828; }
+.yellow::before { background: #fcbf49; }
+.green::before { background: #2a9d8f; }
+.blue::before { background: #264653; }
+
+/* --- ESQUINAS --- */
+.corner {
+  width: var(--corner);
+  height: var(--corner);
+  background: #f9f6ef;
+  border: var(--border) solid #111;
+  position: absolute;
+}
+
+.corner:nth-of-type(1) { top: 0; left: 0; }
+.corner:nth-of-type(2) { top: 0; right: 0; }
+.corner:nth-of-type(3) { bottom: 0; left: 0; }
+.corner.salida { bottom: 0; right: 0; }
+
+/* --- CENTRO --- */
+.center {
+  position: absolute;
+  top: var(--corner);
+  left: var(--corner);
+  right: var(--corner);
+  bottom: var(--corner);
+  background: #f0ede6;
+}
